@@ -11,6 +11,9 @@ services:
       - GMAIL_SENDER_EMAIL=${GMAIL_SENDER_EMAIL:-}
       - EVENT_RETENTION_DAYS=${EVENT_RETENTION_DAYS:-30}
       - DEBUG=${DEBUG:-false}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///data/hookforms.db}
+      - GMAIL_CREDENTIALS_PATH=${GMAIL_CREDENTIALS_PATH:-/app/config/gmail/credentials.json}
+      - GMAIL_TOKEN_PATH=${GMAIL_TOKEN_PATH:-/app/config/gmail/token.json}
     volumes:
       - hookforms-data:/data
       - ./config/gmail:/app/config/gmail
